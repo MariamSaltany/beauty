@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODERN BEAUTY</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+                    colors: {
+                        brand: { black: '#0c0c0c', pink: '#EB3986', gray: '#f5f5f5' }
+                    },
+                    letterSpacing: { widest: '.25em', tighter: '-.05em' },
+                    animation: { 'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1)' },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(40px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial Design Tweaks */
+        body { -webkit-font-smoothing: antialiased; }
+        
+        /* Utility: Hide Scrollbar but allow scrolling */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Interaction: Image Zoom */
+        .zoom-img { transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1); }
+        .group:hover .zoom-img { transform: scale(1.1); }
+        
+        /* Loading Spinner */
+        .loader {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #EB3986;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-brand-black bg-white">
+
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-brand-black text-white p-2 z-50">Skip to content</a>
+
+    <!-- Top Banner -->
+    <div class="bg-brand-black text-white py-2 text-center text-[10px] font-bold tracking-[0.2em] uppercase transition-colors hover:bg-brand-pink cursor-pointer">
+        <span class="text-brand-pink">Free on Orders</span> Over $75 Worldwide Shipping
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-toggle" class="md:hidden text-black focus:outline-none z-50" aria-label="Toggle Mobile Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 text-xs font-bold tracking-[0.15em] uppercase text-black">
+                <a href="#" class="hover:text-brand-pink transition-colors">New Arrivals</a>
+                <a href="#" class="hover:text-brand-pink transition-colors">Eyes</a>
+                <a href="#" class="hover:text-brand-pink transition-colors">Face</a>
+            </nav>
+
+            <!-- Logo -->
+            <div class="absolute left-1/2 transform -translate-x-1/2 text-3xl font-black tracking-tighter uppercase cursor-pointer select-none" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                HA<span class="text-brand-pink">Beauty</span>
+            </div>
+
+            <!-- Right Actions (Search Only - Bag Removed) -->
+            <div class="flex items-center space-x-6">
+                <button id="search-toggle" class="hover:text-brand-pink transition-colors" aria-label="Toggle Search">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hidden Search Bar -->
+        <div id="search-bar" class="hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 p-4 animate-slide-up">
+            <input type="text" id="search-input" placeholder="SEARCH FOR PRODUCTS..." class="w-full text-sm font-bold uppercase tracking-widest border-none focus:ring-0 text-center placeholder-gray-400" />
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-white z-40 transform -translate-x-full transition-transform duration-500 md:hidden">
+        <div class="pt-24 px-6 flex flex-col space-y-6">
+            <a href="#" class="text-xl font-black uppercase tracking-tight hover:text-brand-pink transition-colors">New Arrivals</a>
+            <a href="#" class="text-xl font-black uppercase tracking-tight hover:text-brand-pink transition-colors">Eyes</a>
+            <a href="#" class="text-xl font-black uppercase tracking-tight hover:text-brand-pink transition-colors">Face</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative w-full h-[60vh] md:h-[70vh] bg-gray-100 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=2070&auto=format&fit=crop" alt="Hero Beauty" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-brand-pink/40 backdrop-blur-[2px] opacity-70"></div> 
+        
+        <div class="relative z-10 text-center text-white px-4 animate-slide-up">
+            <p class="text-xs md:text-sm font-bold tracking-[0.25em] uppercase mb-4 opacity-90">Limited Time Only</p>
+            <h1 class="text-4xl md:text-7xl font-black uppercase mb-2 leading-tight">BLACK FRIDAY</h1>
+            <h2 class="text-xl md:text-3xl font-bold uppercase tracking-wide mb-8">UP TO 50% OFF</h2>
+            <button id="shop-now-btn" class="bg-white text-black px-8 py-3 md:px-10 md:py-4 text-xs font-bold tracking-[0.25em] uppercase hover:bg-brand-pink hover:text-white transition-all duration-300">
+                Discover More
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-grow container mx-auto px-4 md:px-12 py-16">
+        
+        <!-- Statistics (Hidden on small screens) -->
+        <div id="stats-display" class="flex justify-center space-x-8 mb-16 text-[10px] text-gray-400 uppercase tracking-widest hidden md:flex"></div>
+
+        <!-- Controls Toolbar -->
+        <div class="flex flex-col md:flex-row items-center justify-between mb-8 sticky top-20 bg-white/95 backdrop-blur z-30 py-4 border-b border-gray-100">
+            <h3 class="text-xl md:text-2xl font-black uppercase tracking-tight flex items-baseline mb-4 md:mb-0">
+                <span id="current-filter-name">Shop All</span>
+                <span id="product-count" class="ml-3 text-sm font-medium text-gray-500"> (0)</span>
+            </h3>
+            
+            <div class="flex items-center space-x-4">
+                <select id="sort-select" class="text-xs font-bold uppercase tracking-widest border border-gray-200 text-gray-500 rounded-none focus:ring-0 focus:border-black py-2 px-4 cursor-pointer">
+                    <option value="default">Sort: Recommended</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filter Categories -->
+        <div id="filter-controls" class="flex overflow-x-auto gap-4 mb-12 pb-2 -mt-4 hide-scroll"></div>
+
+        <!-- Loading State -->
+        <div id="status-msg" class="flex flex-col items-center justify-center py-20">
+            <div class="loader mb-4"></div>
+            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Loading Collection...</p>
+        </div>
+
+        <!-- Product Gallery Grid -->
+        <!-- Responsive Breakpoints: 1 col (sm), 2 cols (md), 4 cols (lg) -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16 opacity-0 transition-opacity duration-1000"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black text-white pt-20 pb-10">
+        <div class="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12">
+            <div class="md:col-span-2">
+                <h4 class="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-6">HA<span class="text-brand-pink">Beauty</span></h4>
+                <form id="newsletter-form" class="flex border-b border-white pb-2 max-w-md">
+                    <input type="email" placeholder="ENTER YOUR EMAIL" class="bg-transparent border-none text-white placeholder-gray-500 text-xs font-bold uppercase tracking-widest w-full focus:ring-0 p-0" required>
+                    <button type="submit" class="text-brand-pink font-bold uppercase text-xs tracking-widest hover:text-white transition">Join</button>
+                </form>
+
+            </div>
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-[0.2em] mb-6 text-gray-500">Service</h5>
+                <ul class="space-y-3 text-xs font-medium text-gray-300 uppercase tracking-wider">
+                    <li class="hover:text-brand-pink cursor-pointer transition">Contact</li>
+                    <li class="hover:text-brand-pink cursor-pointer transition">Shipping</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-[0.2em] mb-6 text-gray-500">Social</h5>
+                <ul class="space-y-3 text-xs font-medium text-gray-300 uppercase tracking-wider">
+                    <li class="hover:text-brand-pink cursor-pointer transition">Instagram</li>
+                    <li class="hover:text-brand-pink cursor-pointer transition">TikTok</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-10 text-[10px] text-gray-600 uppercase tracking-widest">
+            &copy; 2025 HA Beauty. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Product-Details backdrop Modal -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div id="modal-content" class="bg-white w-full max-w-4xl h-[80vh] md:h-auto shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col md:flex-row relative overflow-hidden">
+            
+            <!-- Close Button -->
+            <button id="close-modal" class="absolute top-4 right-4 z-20 text-black hover:text-brand-pink transition focus:outline-none p-2 bg-white/50 rounded-full">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <!-- Modal Image -->
+            <div class="w-full md:w-1/2 bg-gray-50 p-8 flex items-center justify-center">
+                <img id="m-img" src="" class="max-h-[300px] md:max-h-[400px] object-contain mix-blend-multiply" alt="">
+            </div>
+            
+            <!-- Card Details -->
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center overflow-y-auto">
+                <span id="m-cat" class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 mb-2">Category</span>
+                <h2 id="m-title" class="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4 leading-none">Product Title</h2>
+                <div class="text-xl font-medium text-brand-pink mb-6" id="m-price">$0.00</div>
+                <p id="m-desc" class="text-sm font-medium text-gray-600 leading-relaxed mb-8">Description goes here.</p>
+                
+                <button onclick="document.getElementById('close-modal').click()" class="w-full border-2 border-black text-black py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors">
+                    Close Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Reference: "use strict" Directive - Enforces cleaner code and catches errors.
+        "use strict";
+
+        // Constants & Configuration
+        const API_URL = 'https://fakestoreapi.com';
+        
+        // Category Map for cleaner display names
+        const CATEGORY_MAP = {
+            "electronics": "Tech",
+            "jewelery": "Jewelry",
+            "men's clothing": "Men",
+            "women's clothing": "Women"
+        };
+
+        // State Object 
+        const appState = {
+            inventory: [],
+            categories: [],
+            filter: 'all',
+            sort: 'default',
+            searchQuery: ''
+        };
+
+        // DOM Elements Cache
+        const dom = {
+            grid: document.getElementById('gallery-grid'),
+            filterContainer: document.getElementById('filter-controls'),
+            loader: document.getElementById('status-msg'),
+            filterTitle: document.getElementById('current-filter-name'),
+            countLabel: document.getElementById('product-count'),
+            searchBar: document.getElementById('search-bar'),
+            searchInput: document.getElementById('search-input'),
+            searchBtn: document.getElementById('search-toggle'),
+            sortSelect: document.getElementById('sort-select'),
+            mobileMenu: document.getElementById('mobile-menu'),
+            mobileToggle: document.getElementById('mobile-menu-toggle'),
+            modal: {
+                backdrop: document.getElementById('modal-backdrop'),
+                content: document.getElementById('modal-content'),
+                closeBtn: document.getElementById('close-modal'),
+                img: document.getElementById('m-img'),
+                title: document.getElementById('m-title'),
+                cat: document.getElementById('m-cat'),
+                price: document.getElementById('m-price'),
+                desc: document.getElementById('m-desc')
+            }
+        };
+
+        // --- Initialization ---
+
+        // Reference: Async/Await & HTML DOM Events
+        // load data + init UI
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await loadData(); // wait for data to ;oad
+                initializeInterface();
+            } catch (error) {
+                console.error("Initialization Error:", error);
+                dom.loader.innerHTML = `<p class="text-red-500 font-bold">Error loading store. Please refresh.</p>`;
+            }
+        });
+
+        // --- Data Fetching ---
+
+        // Reference: Fetch API & JSON
+        async function loadData() {
+            // Fetch products and categories in parallel for performance (fetch two endpoints in one go)
+            // promise.all for end of waiting for boths
+            const [productsResponse, categoriesResponse] = await Promise.all([
+                fetch(`${API_URL}/products`),
+                fetch(`${API_URL}/products/categories`)
+            ]);
+
+            if (!productsResponse.ok || !categoriesResponse.ok) {
+                throw new Error('Network response failed');
+            }
+
+            // Reference: JSON Parsing
+            appState.inventory = await productsResponse.json();
+            appState.categories = await categoriesResponse.json();
+            
+            // Hide Loader
+            dom.loader.classList.add('hidden');
+            dom.grid.classList.remove('opacity-0');
+        }
+
+        function initializeInterface() {
+            renderFilterButtons();
+            renderStats(); // Helper stats
+            updateGrid(); // Initial render
+            setupEventListeners();
+        }
+
+        // --- Event Listeners ---
+
+        function setupEventListeners() {
+            // Search Input with Debounce  (Optimization) for time between keystroks 
+            let debounceTimer;
+            dom.searchInput.addEventListener('input', (e) => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    appState.searchQuery = e.target.value.toLowerCase();
+                    updateGrid();
+                }, 300);
+            });
+
+            // Toggle Search Bar
+            dom.searchBtn.addEventListener('click', () => {
+                dom.searchBar.classList.toggle('hidden');
+                if (!dom.searchBar.classList.contains('hidden')) {
+                    dom.searchInput.focus();
+                }
+            });
+
+            // Sorting
+            dom.sortSelect.addEventListener('change', (e) => {
+                appState.sort = e.target.value;
+                updateGrid();
+            });
+
+            // Mobile Menu
+            dom.mobileToggle.addEventListener('click', () => {
+                dom.mobileMenu.classList.toggle('-translate-x-full');
+            });
+
+            // Scroll to Shop
+            document.getElementById('shop-now-btn').addEventListener('click', () => {
+                document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Modal Interactions
+            dom.modal.closeBtn.addEventListener('click', closeModal);
+            dom.modal.backdrop.addEventListener('click', (e) => {
+                if (e.target === dom.modal.backdrop) closeModal();
+            });
+            
+            // Escape key to close modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !dom.modal.backdrop.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        }
+
+        // --- Core Logic (Filtering & Sorting) ---
+
+        // Reference: Array Methods (filter, sort, includes)
+        function getFilteredProducts() {
+            // Reference: Spread Operator to create a shallow copy
+            let result = [...appState.inventory];
+
+            // 1. Filter by Category
+            if (appState.filter !== 'all') {
+                result = result.filter(item => {
+                    // Normalize category name for comparison
+                    const displayCat = CATEGORY_MAP[item.category] || item.category;
+                
+                    return displayCat === appState.filter || item.category === appState.filter;
+                });
+            }
+
+            // 2. Filter by Search
+            if (appState.searchQuery) {
+                // Reference: String.includes()
+                result = result.filter(item => item.title.toLowerCase().includes(appState.searchQuery));
+            }
+
+            // 3. Sort
+            if (appState.sort === 'price-asc') {
+                result.sort((a, b) => a.price - b.price);
+            } else if (appState.sort === 'price-desc') {
+                result.sort((a, b) => b.price - a.price);
+            }
+
+            return result;
+        }
+
+        // --- Rendering ---
+
+        function updateGrid() {
+            const products = getFilteredProducts();
+            
+            // Update Headers
+            dom.filterTitle.innerText = appState.filter === 'all' ? 'SHOP ALL' : appState.filter.toUpperCase();
+            dom.countLabel.innerText = `(${products.length})`;
+
+            dom.grid.innerHTML = '';
+
+            if (products.length === 0) {
+                dom.grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 text-xs font-bold uppercase tracking-widest">No products found.</div>`;
+                return;
+            }
+
+            // Reference: DocumentFragment for performance
+            const fragment = document.createDocumentFragment();
+
+            products.forEach(product => {
+                // Reference: Object Destructuring
+                const { id, title, price, image, category } = product;
+                const displayCat = CATEGORY_MAP[category] || category;
+
+                // Create Card Element
+                const card = document.createElement('div');
+                card.className = 'group cursor-pointer flex flex-col animate-slide-up focus:outline-none';
+                card.setAttribute('tabindex', '0');
+                
+                // Template Literal for HTML structure
+                card.innerHTML = `
+                    <div class="relative aspect-[3/4] bg-gray-50 mb-6 p-8 flex items-center justify-center overflow-hidden">
+                        <img src="${image}" alt="${title}" class="zoom-img w-full h-full object-contain mix-blend-multiply" loading="lazy">
+                        <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-[9px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-2">${displayCat}</h4>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-black mb-2 line-clamp-1 group-hover:text-brand-pink transition-colors">${title}</h3>
+                        <p class="text-sm font-medium text-brand-black">$${price.toFixed(2)}</p>
+                    </div>
+                `;
+
+                // Add Click Event to open Modal
+                card.addEventListener('click', () => openModal(product));
+                
+                // Accessibility: Enter key opens modal
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') openModal(product);
+                });
+
+                fragment.appendChild(card);
+            });
+
+            dom.grid.appendChild(fragment);
+        }
+
+        function renderFilterButtons() {
+            const uniqueCats = [...new Set(appState.categories.map(c => CATEGORY_MAP[c] || c))];
+            const allFilters = ['all', ...uniqueCats];
+
+            dom.filterContainer.innerHTML = allFilters.map(cat => {
+                const isActive = appState.filter === cat;
+                // Conditional styling based on active state
+                const activeClasses = isActive ? 'bg-black text-white border-black' : 'bg-white text-gray-400 border-gray-200 hover:text-black hover:border-black';
+                
+                return `<button 
+                    class="filter-btn px-6 py-3 text-[10px] font-bold uppercase tracking-[0.2em] border transition-all whitespace-nowrap ${activeClasses}"
+                    data-category="${cat}">
+                    ${cat === 'all' ? 'View All' : cat}
+                </button>`;
+            }).join('');
+
+            // Add listeners to new buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    appState.filter = e.target.dataset.category;
+                    renderFilterButtons(); // Re-render to update active styling
+                    updateGrid();
+                });
+            });
+        }
+
+        function renderStats() {
+            // Static stats for visual flair
+            const stats = { 'New Arrivals': 12, 'Best Sellers': 8, 'Exclusives': 4 };
+            // Reference: Object.entries() and Array.map()
+            const html = Object.entries(stats)
+                .map(([key, val]) => `<span>${key}: ${val}</span>`)
+                .join('<span class="text-brand-pink mx-2">•</span>');
+            document.getElementById('stats-display').innerHTML = html;
+        }
+
+        // --- Modal Functions ---
+
+        function openModal(product) {
+            // Populate Data
+            dom.modal.img.src = product.image;
+            dom.modal.title.innerText = product.title;
+            dom.modal.cat.innerText = CATEGORY_MAP[product.category] || product.category;
+            // Reference: typeof operator check (good practice)
+            dom.modal.price.innerText = typeof product.price === 'number' ? `$${product.price.toFixed(2)}` : 'N/A';
+            dom.modal.desc.innerText = product.description;
+
+            // Show Modal
+            dom.modal.backdrop.classList.remove('hidden');
+            
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+
+            // Animation Frame
+            requestAnimationFrame(() => {
+                dom.modal.backdrop.classList.remove('opacity-0');
+                dom.modal.content.classList.remove('scale-95');
+            });
+        }
+
+        function closeModal() {
+            dom.modal.backdrop.classList.add('opacity-0');
+            dom.modal.content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                dom.modal.backdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+    </script>
+</body>
+</html>
